@@ -1787,11 +1787,14 @@ export type RelayEventMap = ModuleEventMap & {
 		environmentId: string;
 		scope: 'instance' | 'project';
 		projectId?: string;
+		selectedSkillCount?: number;
+		requestedResourceTypes?: ('workflow' | 'folder' | 'credential' | 'skill')[];
 		outcome: 'success' | 'success_with_warnings' | 'failed' | 'preview_changed';
 		failureKind?: PromotionFailureKind;
 		durationMs: number;
 		/** Set when the outcome is 'success' or 'success_with_warnings'. */
 		counts?: {
+			skills?: number;
 			workflows: number;
 			folders: number;
 			credentials: number;
@@ -1812,11 +1815,14 @@ export type RelayEventMap = ModuleEventMap & {
 		environmentId: string;
 		scope: 'instance' | 'project';
 		projectId?: string;
+		selectedSkillCount?: number;
+		requestedResourceTypes?: ('workflow' | 'folder' | 'credential' | 'skill')[];
 		outcome: 'applied' | 'blocked' | 'source_changed' | 'preview_changed' | 'failed';
 		failureKind?: PromotionFailureKind;
 		durationMs: number;
 		/** Set when the outcome is 'applied'. */
 		workflowsChanged?: number;
+		skillsChanged?: number;
 		/** Set when the outcome is 'applied'. */
 		workflowsFailedToPublish?: number;
 		/** Set when the outcome is 'applied'. */
