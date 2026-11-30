@@ -3240,7 +3240,7 @@ export interface InstanceAiEvalThreadMemoryResponse {
 }
 
 /**
- * How a direct Agent run treats the seeded config (AGENT-1666). Shared with the
+ * How a direct Agent run treats the seeded config. Shared with the
  * eval harness's `agentRun` case field.
  */
 export const instanceAiEvalAgentRunOptionsSchema = z.object({
@@ -3289,7 +3289,7 @@ export interface InstanceAiEvalAgentMemoryTask {
 	error?: string;
 }
 
-/** What an eval Agent's memory holds for the simulated user after a turn (AGENT-1666). */
+/** What an eval Agent's memory holds for the simulated user after a turn. */
 export interface InstanceAiEvalAgentMemoryState {
 	/** Active observations of every thread of the resource, oldest first. */
 	observations: Array<{ threadId: string; marker: string; text: string }>;
@@ -3361,7 +3361,7 @@ export class InstanceAiEvalAgentExecutionRequest extends Z.class({
 	 * (the simulated user) shares one generated world (seed + tool mocks).
 	 */
 	thread: instanceAiEvalAgentThreadTurnSchema.optional(),
-	/** Memory and config variants of the run (AGENT-1666). Omitted: memory stripped. */
+	/** Memory and config variants of the run. Omitted: memory stripped. */
 	agentRun: instanceAiEvalAgentRunOptionsSchema.optional(),
 	/**
 	 * With memory on and `thread` set: before responding, wait for the turn's
